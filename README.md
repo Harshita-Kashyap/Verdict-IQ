@@ -1,110 +1,132 @@
-# README.md
+# Verdict-IQ
 
-# 🛡️ VerityIQ
+## Behavioral Reputation-Based Fake Review Detection Using Explainable Machine Learning
 
-### Behavioral Reputation-Based Fake Review Detection using Explainable Machine Learning
+Verdict-IQ is an explainable machine learning-based fraud intelligence system that identifies suspicious online reviews using **reviewer reputation, behavioral analytics, and Explainable AI (SHAP)**.
 
-An AI-powered fraud intelligence system that detects suspicious online reviews using **reviewer reputation**, **behavioral analytics**, and **Explainable AI (SHAP)**. The project demonstrates an end-to-end machine learning workflow—from data preprocessing and feature engineering to model deployment through an interactive Streamlit dashboard.
+The project demonstrates an end-to-end machine learning workflow, covering data preprocessing, feature engineering, model training, validation-based optimization, and deployment through an interactive Streamlit dashboard.
 
----
-
-## 🚀 Overview
-
-Fake reviews undermine trust in online platforms by manipulating ratings and influencing customer decisions. Rather than relying solely on review text, **VerityIQ** focuses on **behavioral and reputation-based signals** to identify suspicious reviewers and provide transparent explanations for every prediction.
-
-### ✨ Key Highlights
-
-* 🧠 Behavioral reputation-based fake review detection
-* 📊 Validation-based threshold optimization
-* 🔍 Explainable AI using SHAP
-* 🌲 Tuned Random Forest classifier
-* 📈 Interactive Streamlit dashboard
-* ⚖️ Human-readable investigation evidence
-* 📋 Modular and production-inspired project structure
-
+Rather than relying solely on review text, Verdict-IQ analyzes reviewer behavior and reputation signals to identify potentially fraudulent activity and provide transparent, human-readable explanations for its predictions.
 
 ---
 
-# 🎯 Problem Statement
+## Overview
 
-Most fake review detection systems either:
+Fake reviews undermine trust in online platforms by manipulating ratings and influencing customer decisions. Many detection approaches rely heavily on textual analysis, handcrafted fraud rules, or models that provide limited insight into their predictions.
 
-* rely heavily on review text,
-* use unrealistic handcrafted fraud rules,
-* suffer from data leakage,
-* provide little explanation for their predictions.
+Verdict-IQ addresses these challenges through a behavioral and reputation-based approach. It evaluates reviewer activity, engagement, reputation, and rating patterns to identify suspicious reviews.
 
-**VerityIQ** addresses these issues by building an explainable behavioral fraud detection system using reviewer reputation, activity history, engagement signals, and validation-based model optimization.
+The system combines a tuned Random Forest classifier, validation-based threshold optimization, and SHAP explanations to transform machine learning predictions into understandable investigation insights.
+
+### Key Features
+
+- Behavioral and reputation-based fake review detection
+- Reviewer activity and engagement analysis
+- Validation-based classification threshold optimization
+- Tuned Random Forest classification model
+- Explainable predictions using SHAP
+- Global and individual prediction explanations
+- Interactive Streamlit investigation dashboard
+- Human-readable evidence for suspicious activity
+- Consistent feature engineering across training and inference
+- Modular and maintainable project structure
 
 ---
 
-# 🏗️ System Architecture
+## Problem Statement
+
+Existing fake review detection systems face several challenges:
+
+- Heavy dependence on review text rather than reviewer behavior.
+- Reliance on handcrafted rules that may not generalize.
+- Data leakage that can produce unrealistic model performance.
+- Limited transparency in machine learning predictions.
+- Difficulty translating model outputs into actionable investigation insights.
+
+Verdict-IQ aims to address these challenges by developing an explainable behavioral fraud detection system that uses reviewer reputation, activity history, engagement signals, and validation-based model optimization.
+
+The objective is not only to identify suspicious reviews but also to explain the behavioral signals contributing to each prediction.
+
+---
+
+## System Architecture
+
+The system follows a structured inference and explanation pipeline.
 
 ```text
                 User Input
-                     │
-                     ▼
-          Feature Engineering
-                     │
-                     ▼
-        Tuned Random Forest Model
-                     │
-                     ▼
-          Fraud Probability Score
-                     │
+                     |
+                     v
+             Feature Engineering
+                     |
+                     v
+          Tuned Random Forest Model
+                     |
+                     v
+           Fraud Probability Score
+                     |
+                     v
           Threshold Engine (0.35)
-                     │
-          ┌──────────┴──────────┐
-          ▼                     ▼
-     Risk Verdict         SHAP Explainer
-          │                     │
-          └──────────┬──────────┘
-                     ▼
-            VerityIQ Dashboard
+                     |
+              +------+------+
+              |             |
+              v             v
+          Risk Verdict   SHAP Explainer
+              |             |
+              +------+------+
+                     |
+                     v
+             Verdict-IQ Dashboard
 ```
+
+The model generates a fraud probability score, which is evaluated against the selected classification threshold. The resulting risk verdict is presented alongside SHAP-based explanations to support human investigation.
 
 ---
 
-# ⚙️ Machine Learning Pipeline
+## Machine Learning Pipeline
+
+The project implements an end-to-end machine learning workflow.
 
 ```text
 Raw Yelp Dataset
-        │
-        ▼
+        |
+        v
 Data Cleaning
-        │
-        ▼
+        |
+        v
 Feature Engineering
-        │
-        ▼
+        |
+        v
 Exploratory Data Analysis
-        │
-        ▼
+        |
+        v
 Model Training
-        │
-        ▼
+        |
+        v
 Cross Validation
-        │
-        ▼
+        |
+        v
 Hyperparameter Tuning
-        │
-        ▼
+        |
+        v
 Validation Threshold Optimization
-        │
-        ▼
-Explainability using SHAP
-        │
-        ▼
+        |
+        v
+Explainability Using SHAP
+        |
+        v
 Interactive Streamlit Dashboard
 ```
 
+Each stage contributes to building, evaluating, and deploying the final classification system.
+
 ---
 
-# 📂 Dataset
+## Dataset
 
 **Dataset:** Yelp Fake Review Dataset
 
-The dataset contains reviewer metadata and behavioral information rather than relying only on review text.
+The project uses reviewer metadata and behavioral information to identify suspicious reviewing patterns rather than depending exclusively on review text.
 
 ### Target Variable
 
@@ -112,138 +134,182 @@ The dataset contains reviewer metadata and behavioral information rather than re
 flagged
 ```
 
----
-
-# ⚙️ Feature Engineering
-
-The project creates several behavioral features used during both training and inference through a shared feature engineering module.
-
-### Reviewer Reputation
-
-* reviewer_social_reach
-* reviewer_helpfulness_ratio
-* reviewer_engagement_ratio
-* reviewer_activity_level
-
-### Behavioral Signals
-
-* rating_deviation
-* reviewer_account_age_days
-
-### Lightweight Text Signal
-
-* review_word_count
-
-A shared feature engineering module ensures **training and inference remain consistent**.
+The target variable represents the classification label used for model training and evaluation.
 
 ---
 
-# 🔒 Leakage Prevention
+## Feature Engineering
 
-A key objective of this project was preventing unrealistic model performance.
+A shared feature engineering module generates the behavioral features used during both model training and inference.
 
-Measures implemented:
+This ensures consistency in how input data is transformed throughout the machine learning pipeline.
 
-* Validation-based threshold selection
-* No handcrafted fraud scores
-* No target leakage
-* No deterministic fraud rules
-* Shared feature engineering pipeline
-* Consistent preprocessing between training and deployment
+### Reviewer Reputation Features
+
+| Feature | Description |
+|---|---|
+| `reviewer_social_reach` | Reviewer social reach |
+| `reviewer_helpfulness_ratio` | Reviewer helpfulness ratio |
+| `reviewer_engagement_ratio` | Reviewer engagement ratio |
+| `reviewer_activity_level` | Reviewer activity level |
+
+### Behavioral Features
+
+| Feature | Description |
+|---|---|
+| `rating_deviation` | Deviation in reviewer rating behavior |
+| `reviewer_account_age_days` | Reviewer account age in days |
+
+### Text-Derived Feature
+
+| Feature | Description |
+|---|---|
+| `review_word_count` | Number of words in the review |
+
+A shared feature engineering module ensures that training and inference use consistent feature transformations.
 
 ---
 
-# 🤖 Models Evaluated
+## Leakage Prevention and Model Reliability
 
-| Model               | Purpose                    |
-| ------------------- | -------------------------- |
+Preventing data leakage and unrealistic model performance was an important consideration during development.
+
+The following measures were implemented:
+
+- **Validation-based threshold selection:** The classification threshold was selected using validation data rather than test-set performance.
+- **No handcrafted fraud scores:** Predictions are generated by the trained machine learning model rather than manually assigned fraud scores.
+- **No target leakage:** The target variable is not intentionally used as an input feature.
+- **No deterministic fraud rules:** The system does not depend on fixed handcrafted rules to determine fraud.
+- **Shared feature engineering:** Training and inference use the same feature engineering module.
+- **Consistent preprocessing:** Input transformations remain consistent between model development and deployment.
+
+---
+
+## Models Evaluated
+
+Multiple machine learning algorithms were evaluated to compare their classification performance.
+
+| Model | Purpose |
+|---|---|
 | Logistic Regression | Baseline linear classifier |
-| Random Forest       | Ensemble learning          |
-| Tuned Random Forest | Final deployed model       |
-| XGBoost             | Performance comparison     |
+| Random Forest | Ensemble learning approach |
+| Tuned Random Forest | Optimized model selected for deployment |
+| XGBoost | Additional performance comparison |
 
 ---
 
-# 🏆 Final Model
+## Final Model
 
-**Tuned Random Forest + Validation Threshold (0.35)**
+**Selected Model:** Tuned Random Forest with a validation-optimized classification threshold of **0.35**.
 
-| Metric    |      Score |
-| --------- | ---------: |
-| Accuracy  | **88.96%** |
+### Final Model Performance
+
+| Metric | Score |
+|---|---:|
+| Accuracy | **88.96%** |
 | Precision | **83.93%** |
-| Recall    | **97.01%** |
-| F1 Score  | **90.00%** |
-| ROC-AUC   | **94.88%** |
-| PR-AUC    | **93.46%** |
+| Recall | **97.01%** |
+| F1 Score | **90.00%** |
+| ROC-AUC | **94.88%** |
+| PR-AUC | **93.46%** |
 
-### Why a 0.35 Threshold?
+### Threshold Optimization
 
-Instead of using the default 0.50 cutoff, the threshold was selected using a **validation split** to maximize fraud detection while avoiding test-set leakage.
+The default classification threshold of 0.50 was replaced with 0.35.
+
+The threshold was selected using a validation split to improve suspicious-review detection while avoiding test-set leakage.
+
+This resulted in a recall of 97.01%, meaning the selected model identifies a high proportion of the positive cases in the evaluation data.
+
+### Model Selection Rationale
+
+Although XGBoost achieved slightly higher accuracy and PR-AUC, the Tuned Random Forest with a threshold of 0.35 was selected for deployment because it achieved:
+
+- Higher recall of 97.01%.
+- Higher F1 score of 90.00%.
+- A stronger emphasis on identifying suspicious reviews.
+
+This selection reflects the project's objective of prioritizing fraud detection while maintaining a balance between precision and recall.
 
 ---
 
-# 📊 Model Comparison
+## Model Comparison
 
-| Model                     |   Accuracy |  Precision |     Recall |         F1 |    ROC-AUC |     PR-AUC |
-| ------------------------- | ---------: | ---------: | ---------: | ---------: | ---------: | ---------: |
-| Baseline Random Forest    |     88.57% |     87.11% |     90.37% |     88.71% |     95.55% |          — |
-| Tuned Random Forest       |     88.88% |     87.38% |     91.50% |     89.39% |     94.88% |     93.46% |
+The following table presents the evaluation results of the models considered during development.
+
+| Model | Accuracy | Precision | Recall | F1 Score | ROC-AUC | PR-AUC |
+|---|---:|---:|---:|---:|---:|---:|
+| Baseline Random Forest | 88.57% | 87.11% | 90.37% | 88.71% | 95.55% | — |
+| Tuned Random Forest | 88.88% | 87.38% | 91.50% | 89.39% | 94.88% | 93.46% |
 | Tuned RF + Threshold 0.35 | **88.96%** | **83.93%** | **97.01%** | **90.00%** | **94.88%** | **93.46%** |
-| XGBoost                   |     89.13% |     87.10% |     92.45% |     89.69% |     95.07% |     93.93% |
+| XGBoost | 89.13% | 87.10% | 92.45% | 89.69% | 95.07% | 93.93% |
+
+The comparison highlights the trade-off between precision and recall when adjusting the classification threshold.
 
 ---
 
-# 📈 Cross Validation
+## Cross Validation
 
-5-fold Stratified Cross Validation confirmed stable model performance.
+Five-fold Stratified Cross Validation was performed to evaluate model stability across different data splits.
 
-| Metric    |   Mean |
-| --------- | -----: |
-| Accuracy  | 88.98% |
+### Cross-Validation Results
+
+| Metric | Mean Score |
+|---|---:|
+| Accuracy | 88.98% |
 | Precision | 87.15% |
-| Recall    | 91.31% |
-| F1 Score  | 89.17% |
-| ROC-AUC   | 95.10% |
+| Recall | 91.31% |
+| F1 Score | 89.17% |
+| ROC-AUC | 95.10% |
+
+These results provide an additional assessment of model performance across stratified validation folds.
 
 ---
 
-# 🧠 Explainable AI
+## Explainable Artificial Intelligence
 
-The project integrates **SHAP (SHapley Additive Explanations)** to explain every prediction.
+Verdict-IQ integrates **SHAP (SHapley Additive Explanations)** to make machine learning predictions more interpretable.
 
-It provides:
+Instead of presenting only a classification result, the system provides insights into the features contributing to individual predictions.
 
-* Global feature importance
-* Local prediction explanations
-* Feature contribution visualization
-* Human-readable investigation evidence
+### Explainability Capabilities
 
-Example:
+- **Global Feature Importance:** Identifies features that influence model predictions across the dataset.
+- **Local Prediction Explanations:** Explains the contribution of individual features to a specific prediction.
+- **Feature Contribution Visualization:** Presents positive and negative feature contributions.
+- **Investigation Evidence:** Converts model explanations into human-readable insights.
+
+### Example Explanation
 
 > Low reviewer helpfulness and weak social reach increased the predicted probability of a fake review.
 
----
-
-# 🖥️ VerityIQ Dashboard
-
-The Streamlit application provides:
-
-* 📥 Case intake panel
-* 🚨 Risk verdict
-* 📊 Fraud probability
-* 🧾 Recommended action
-* 🔍 Investigation evidence
-* 📈 SHAP explanation chart
-* ⚙️ Technical appendix
+SHAP explanations help users understand model behavior and investigate the signals associated with suspicious predictions.
 
 ---
 
-# 📁 Project Structure
+## Interactive Dashboard
+
+The application is deployed through an interactive Streamlit dashboard designed to present model predictions and investigation evidence.
+
+### Dashboard Capabilities
+
+- Case intake panel for submitting reviewer information
+- Risk verdict based on the classification result
+- Fraud probability score
+- Recommended investigation action
+- Human-readable investigation evidence
+- SHAP feature explanation chart
+- Technical appendix for additional model insights
+
+The dashboard connects the machine learning pipeline with an accessible interface for exploring individual predictions.
+
+---
+
+## Project Structure
 
 ```text
 fake-review-detector/
-│
+|
 ├── app/
 │   ├── components/
 │   ├── services/
@@ -275,36 +341,42 @@ fake-review-detector/
 
 ---
 
-# ▶️ Installation
+## Installation and Setup
 
-Clone the repository:
+### Prerequisites
+
+- Python
+- pip
+- Git
+
+### 1. Clone the Repository
 
 ```bash
 git clone https://github.com/<your-username>/fake-review-detector.git
 cd fake-review-detector
 ```
 
-Create a virtual environment:
+### 2. Create a Virtual Environment
 
 ```bash
 python -m venv venv
 ```
 
-Activate it:
+### 3. Activate the Environment
 
-### Windows
+**Windows**
 
 ```bash
 venv\Scripts\activate
 ```
 
-### Linux / macOS
+**Linux / macOS**
 
 ```bash
 source venv/bin/activate
 ```
 
-Install dependencies:
+### 4. Install Dependencies
 
 ```bash
 pip install -r requirements.txt
@@ -312,13 +384,15 @@ pip install -r requirements.txt
 
 ---
 
-# ▶️ Run the Dashboard
+## Running the Dashboard
+
+Start the Streamlit application using:
 
 ```bash
 streamlit run app/streamlit_app.py
 ```
 
-Open:
+Open the following address in your browser:
 
 ```text
 http://localhost:8501
@@ -326,62 +400,66 @@ http://localhost:8501
 
 ---
 
-# 🛠️ Tech Stack
+## Technology Stack
 
-* Python
-* Pandas
-* NumPy
-* Scikit-learn
-* XGBoost
-* SHAP
-* Streamlit
-* Matplotlib
-* Seaborn
-* Joblib
-
----
-
-# ⚠️ Current Limitations
-
-* Uses structured behavioral signals rather than full NLP analysis.
-* Review text is represented by lightweight text-derived features.
-* Reviewer-grouped validation could not be performed because reviewer identifiers are unavailable in the processed dataset.
-* SHAP explanations describe model behavior, not causal proof.
-* Designed as a portfolio and educational project rather than a production moderation system.
+| Category | Technologies |
+|---|---|
+| Programming Language | Python |
+| Data Processing | Pandas, NumPy |
+| Machine Learning | Scikit-learn, XGBoost |
+| Explainable AI | SHAP |
+| Application Framework | Streamlit |
+| Visualization | Matplotlib, Seaborn |
+| Model Persistence | Joblib |
+| Development Environment | Jupyter Notebook |
 
 ---
 
-# 🔮 Future Improvements
+## Current Limitations
 
-* Transformer-based NLP review analysis
-* Hybrid behavioral + text model
-* Probability calibration
-* Graph/network fraud detection
-* Real-time inference pipeline
-* Reviewer-grouped validation
-* Automated unit tests
-* Artifact integrity verification
+- The system primarily uses structured behavioral signals rather than comprehensive natural language processing.
+- Review text is represented through lightweight text-derived features.
+- Reviewer-grouped validation could not be performed because reviewer identifiers are unavailable in the processed dataset.
+- SHAP explanations describe model behavior and feature contributions; they do not establish causal relationships.
+- The project is designed for educational and portfolio purposes rather than as a production-ready moderation system.
 
 ---
 
-# 📄 License
+## Future Improvements
 
-This project is released under the **MIT License**.
+Potential directions for further development include:
+
+- Transformer-based natural language processing for review analysis.
+- Hybrid behavioral and text-based detection models.
+- Probability calibration for more reliable probability estimates.
+- Graph-based and network-based fraud detection.
+- Real-time inference pipeline.
+- Reviewer-grouped validation when reviewer identifiers are available.
+- Automated unit testing.
+- Model artifact integrity verification.
 
 ---
 
-# ⚠️ Disclaimer
+## License
 
-This project is intended for **educational and portfolio purposes**. Model predictions should support human review and should not be treated as automated enforcement decisions.
+This project is released under the **MIT License**. See the `LICENSE` file for details.
 
 ---
 
-# 👩‍💻 Author
+## Disclaimer
+
+Verdict-IQ is developed for educational and portfolio purposes.
+
+The system's predictions are intended to support human investigation and should not be treated as definitive proof of fraudulent activity or used as the sole basis for automated enforcement decisions.
+
+---
+
+## Author
 
 **Harshita Kashyap**
 
 B.Tech Computer Science Engineering
 
-Machine Learning • Explainable AI • Fraud Detection • Data Science
+Areas of Interest: Machine Learning, Explainable AI, Fraud Detection, and Data Science.
 
-If you found this project interesting, feel free to ⭐ the repository and connect with me on LinkedIn.
+If you find this project interesting, feel free to star the repository and connect with me on LinkedIn.
